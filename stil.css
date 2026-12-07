@@ -72,9 +72,20 @@ section h2 {
     margin-top: 0;
 }
 
-/* İlan listesi */
+/* Duyarlı ilan ızgarası */
 #ilanlar {
-    padding-left: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 0;
+    list-style: none;
+}
+
+#ilanlar li {
+    min-height: 120px;
+    background-color: var(--ana-acik);
+    border: 1px solid var(--kenar);
+    border-radius: 10px;
 }
 
 /* Başvuru formu */
