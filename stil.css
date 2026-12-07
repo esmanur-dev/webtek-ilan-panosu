@@ -1,0 +1,147 @@
+
+:root {
+    --ton: 25;
+    --ana: hsl(var(--ton) 60% 35%);
+    --ana-koyu: hsl(var(--ton) 60% 27%);
+    --ana-acik: hsl(var(--ton) 60% 95%);
+    --zemin: #f5f6f8;
+    --metin: #252b36;
+    --ikincil: #687386;
+    --kenar: #e1e5eb;
+    --beyaz: #ffffff;
+}
+
+/* Genel sayfa ayarları */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--zemin);
+    color: var(--metin);
+    line-height: 1.6;
+}
+
+/* Üst bölüm */
+header {
+    background-color: var(--beyaz);
+    padding: 30px 6%;
+    border-bottom: 1px solid var(--kenar);
+}
+
+header h1 {
+    color: var(--ana);
+    margin: 0 0 12px;
+}
+
+/* Menü bağlantıları */
+nav {
+    display: flex;
+    gap: 24px;
+}
+
+nav a {
+    color: var(--ana);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--ana-koyu);
+    text-decoration: underline;
+}
+
+/* Ana içerik */
+main {
+    width: min(1100px, 92%);
+    margin: 35px auto;
+}
+
+section {
+    background-color: var(--beyaz);
+    padding: 28px;
+    margin-bottom: 25px;
+    border: 1px solid var(--kenar);
+    border-radius: 12px;
+}
+
+section h2 {
+    color: var(--ana);
+    margin-top: 0;
+}
+
+/* İlan listesi */
+#ilanlar {
+    padding-left: 20px;
+}
+
+/* Başvuru formu */
+#basvuru {
+    max-width: 600px;
+}
+
+#basvuru > div {
+    margin-bottom: 16px;
+}
+
+#basvuru label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+#basvuru input:not([type="checkbox"]),
+#basvuru select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--kenar);
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+#basvuru input:focus,
+#basvuru select:focus {
+    outline: 2px solid var(--ana);
+    border-color: var(--ana);
+}
+
+#basvuru input[type="checkbox"] {
+    accent-color: var(--ana);
+}
+
+#basvuru div:last-of-type label {
+    display: inline;
+}
+
+/* Düğmeler */
+button {
+    background-color: var(--ana);
+    color: var(--beyaz);
+    border: none;
+    border-radius: 7px;
+    padding: 12px 22px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--ana-koyu);
+}
+
+/* Başvuru mesajı */
+#basvuru-ileti {
+    color: var(--ana);
+    font-weight: bold;
+}
+
+/* Alt bölüm */
+footer {
+    background-color: var(--beyaz);
+    border-top: 1px solid var(--kenar);
+    color: var(--ikincil);
+    text-align: center;
+    padding: 20px;
+}
