@@ -21,14 +21,33 @@
 
         <section id="ilanlar-bolumu">
             <h2>Güncel İlanlar</h2>
+            <div class="filtreler">
+
+    <div>
+        <label for="alan">Alana göre süz:</label>
+        <select id="alan">
+            <option value="">Tüm alanlar</option>
+            <option value="on-yuz">Ön yüz</option>
+            <option value="arka-uc">Arka uç</option>
+            <option value="veri">Veri</option>
+            <option value="sistem">Sistem</option>
+        </select>
+    </div>
+
+    <div>
+        <label for="arama">İlan ara:</label>
+        <input
+            type="search"
+            id="arama"
+            placeholder="Pozisyon veya firma ara"
+        >
+    </div>
+
+</div>
 
             <p id="durum" role="status"></p>
 
-            <ul id="ilanlar">
-    <li></li>
-    <li></li>
-    <li></li>
-</ul>
+   <ul id="ilanlar"></ul>
         </section>
 
        <section id="basvuru-bolumu">
@@ -98,5 +117,6 @@
         <p>Esmanur | 2026</p>
     </footer>
 <script src="form.js" defer></script>
+<script src="app.js" defer></script>
 </body>
 </html>
