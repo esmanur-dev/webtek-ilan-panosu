@@ -1,6 +1,7 @@
 
-// app.js: ilanlar.json dosyasını okur ve ilanları kart olarak sayfaya basar.
-// Sayfayı Live Server ile açın. file:// ile açılan sayfada fetch çalışmaz.
+// app.js: ilanları yükler, filtreler ve başvurulacaklar listesini yönetir.
+
+import { ilanlariGetir } from "./veri.js";
 
 const ADRES = "ilanlar.json";
 const $ = (secici) => document.querySelector(secici);
@@ -19,7 +20,7 @@ let basvuracaklarim = JSON.parse(
   localStorage.getItem("basvuracaklarim") || "[]"
 ).map(Number);
 
-// Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
+// Dört durum tek yerden yönetilir.
 function durum(tur, mesaj) {
   $("#durum").dataset.durum = tur;
   $("#durum").textContent = mesaj;
@@ -31,7 +32,7 @@ function sayaciGuncelle() {
     `Başvuracaklarım: ${basvuracaklarim.length}`;
 }
 
-// Bir ilan nesnesinden bir kart (<li>) üretir.
+// Bir ilan nesnesinden kart oluştur.
 function kart(ilan) {
   const li = document.createElement("li");
   li.className = "kart";
@@ -50,7 +51,6 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
-  // Başvurulacaklar listesi butonu.
   const buton = document.createElement("button");
   buton.type = "button";
   buton.className = "basvur";
@@ -65,7 +65,7 @@ function kart(ilan) {
   return li;
 }
 
-// Verilen listeyi #ilanlar içine çizer ve durumu günceller.
+// Verilen listeyi #ilanlar içine çizer.
 function ciz(liste) {
   $("#ilanlar").replaceChildren(...liste.map(kart));
 
@@ -102,15 +102,13 @@ function filtrele() {
   ciz(sonuclar);
 }
 
-// #ilanlar üzerinde tek olay dinleyicisi kullanılır.
+// Olay delegasyonu ile başvurulacaklar listesini yönet.
 $("#ilanlar").addEventListener("click", (event) => {
   const buton = event.target.closest("button.basvur");
 
   if (!buton) return;
 
-  // dataset değeri metindir, bu yüzden sayıya çeviriyoruz.
   const id = Number(buton.dataset.id);
-
   const index = basvuracaklarim.indexOf(id);
 
   if (index === -1) {
@@ -119,38 +117,30 @@ $("#ilanlar").addEventListener("click", (event) => {
     basvuracaklarim.splice(index, 1);
   }
 
-  // Güncel listeyi Local Storage'a kaydet.
   localStorage.setItem(
     "basvuracaklarim",
     JSON.stringify(basvuracaklarim)
   );
 
-  // Butonları ve sayacı yeniden güncelle.
   filtrele();
 });
 
+// İlanları modül üzerinden getir.
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
 
   try {
-    const yanit = await fetch(ADRES);
-
-    if (!yanit.ok) {
-      throw new Error(`HTTP ${yanit.status}`);
-    }
-
-    ilanlar = await yanit.json();
-
-    ciz(ilanlar);
+    ilanlar = await ilanlariGetir(ADRES);
+    filtrele();
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
   }
 }
 
-// Filtre ve arama olaylarını dinle.
+// Filtre ve arama olayları.
 $("#alan").addEventListener("change", filtrele);
 $("#arama").addEventListener("input", filtrele);
 
-// Sayacı başlat ve ilanları yükle.
+// Başlangıç işlemleri.
 sayaciGuncelle();
 baslat();
